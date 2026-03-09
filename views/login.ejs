@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Legacy LDAP Login</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <div class="card">
+        <h1>Legacy Web Login</h1>
+        <p class="subtitle">Server-rendered app authenticating against Active Directory over LDAPS</p>
+
+        <form method="post" action="/login" class="form">
+          <label>
+            Username
+            <input type="text" name="username" placeholder="jdoe" autocomplete="username" required />
+          </label>
+
+          <label>
+            Password
+            <input type="password" name="password" placeholder="Password" autocomplete="current-password" required />
+          </label>
+
+          <button type="submit">Logon</button>
+
+          <% if (error) { %>
+            <div class="error"><%= error %></div>
+          <% } %>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

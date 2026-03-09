@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Legacy LDAP Home</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <div class="card wide">
+        <h1>Authenticated Session</h1>
+        <p class="subtitle">Classic 3-tier demo: web tier, app tier, and database tier</p>
+
+        <div class="result">
+          <p><strong>Name:</strong> <%= user.cn || 'N/A' %></p>
+          <p><strong>Username:</strong> <%= user.username || 'N/A' %></p>
+          <p><strong>Email:</strong> <%= user.mail || 'N/A' %></p>
+          <p><strong>UPN:</strong> <%= user.upn || 'N/A' %></p>
+          <p><strong>DN:</strong> <%= user.dn || 'N/A' %></p>
+          <p><strong>Required LDAP group:</strong> <%= requiredGroupDn %></p>
+
+          <details>
+            <summary>LDAP Groups</summary>
+            <pre><%= JSON.stringify(user.groups || [], null, 2) %></pre>
+          </details>
+
+          <h2>Movie Catalog</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Genre</th>
+                <th>Rating</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% for (const movie of movies) { %>
+                <tr>
+                  <td><%= movie.title %></td>
+                  <td><%= movie.genre %></td>
+                  <td><%= movie.rating %></td>
+                </tr>
+              <% } %>
+            </tbody>
+          </table>
+
+          <form method="post" action="/logout">
+            <button type="submit">Logout</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
